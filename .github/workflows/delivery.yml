@@ -23,5 +23,7 @@ jobs:
       id-token: write
       attestations: write
     with:
+      # Re-runs the OS upgrade layer in the Dockerfile on every build.
+      build-args: OS_UPGRADE_RUN=${{ github.run_id }}-${{ github.run_attempt }}
       # The old Delivery tagged :latest on every stable release; keep doing so.
       tag-latest: true

@@ -114,8 +114,9 @@ func (s *Server) Stop() error {
 // https://github.com/gorilla/mux?tab=readme-ov-file#serving-single-page-applications
 func (h SpaHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	slog.Debug("SPA handler serving request", "path", r.URL.Path)
-	// Join internally call path.Clean to prevent directory traversal
-	path := filepath.Join(h.staticPath, r.URL.Path)
+	// Join alone does not keep ".." inside staticPath, so clean from "/" first:
+	// otherwise the stat probes outside it and the status reveals which paths exist.
+	path := filepath.Join(h.staticPath, filepath.Clean("/"+r.URL.Path))
 	fi, err := os.Stat(path)
 	if os.IsNotExist(err) {
 		http.ServeFile(w, r, filepath.Join(h.staticPath, h.indexPath))

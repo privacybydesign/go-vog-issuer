@@ -55,6 +55,8 @@ jobs:
       id-token: write
       attestations: write
     with:
+      # Re-runs the OS upgrade layer in the Dockerfile on every build.
+      build-args: OS_UPGRADE_RUN=${{ github.run_id }}-${{ github.run_attempt }}
       push-image: false
 
   dependency-review:

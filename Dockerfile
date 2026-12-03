@@ -20,6 +20,8 @@ RUN go build -o server
 FROM debian:bookworm-slim
 
 # ca-certificates: TLS to validatie.nl and the IRMA server.
+# CI passes a new OS_UPGRADE_RUN per run so the GHA cache never reuses this layer.
+ARG OS_UPGRADE_RUN
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     ca-certificates \
   && rm -rf /var/lib/apt/lists/*
